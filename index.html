@@ -11,8 +11,8 @@
 
 <header>
   <span class="cross">&#x271D;</span>
-  <h1>Giáo Xứ</h1>
-  <p>— Tin Mừng &amp; Yêu Thương —</p>
+  <h1 id="site-title">Giáo Xứ</h1>
+  <p id="site-subtitle">— Tin Mừng &amp; Yêu Thương —</p>
 </header>
 
 <nav>
@@ -25,37 +25,18 @@
   <!-- Donation Panel -->
   <section class="panel">
     <h2><span class="icon">&#x2764;</span> Dâng Cúng — Ủng Hộ</h2>
-    <p>Cảm ơn quý vị đã quảng đại giúp đỡ. Xin Chúa trả công bội hậu.</p>
-    <dl class="donation-details">
-      <dt>Ngân hàng / Bank</dt>
-      <dd>Musterbank eG</dd>
-
-      <dt>Chủ tài khoản / Kontoinhaber</dt>
-      <dd>Muster Gemeinde</dd>
-
-      <dt>IBAN</dt>
-      <dd>DE00 1234 5678 9012 3456 78</dd>
-
-      <dt>BIC</dt>
-      <dd>MUSTDEFFXXX</dd>
-
-      <dt>Mục đích / Verwendungszweck</dt>
-      <dd>Spende — Dâng cúng</dd>
-    </dl>
-    <p class="donation-note">
-      <strong>&#x271D; Trân trọng cảm ơn</strong> — Chúa sẽ ban phúc lành cho lòng quảng đại của quý vị.
-    </p>
+    <p id="donation-intro">Cảm ơn quý vị đã quảng đại giúp đỡ. Xin Chúa trả công bội hậu.</p>
+    <dl class="donation-details" id="donation-details"></dl>
+    <p class="donation-note" id="donation-note"></p>
   </section>
 
   <!-- Newsletter Panel -->
   <section class="panel">
     <h2><span class="icon">&#x1F4F0;</span> Tin Mừng — Newsletter</h2>
     <div class="newsletter-image">
-      <img src="assets/newsletter.jpg" alt="Ảnh Tin Mừng — Newsletter Bild">
+      <img id="newsletter-img" src="assets/newsletter.jpg" alt="Ảnh Tin Mừng">
     </div>
-    <p class="newsletter-caption">
-      Ảnh Tin Mừng — Thông tin sinh hoạt giáo xứ
-    </p>
+    <p class="newsletter-caption" id="newsletter-caption">Ảnh Tin Mừng — Thông tin sinh hoạt giáo xứ</p>
   </section>
 
 </main>
@@ -64,5 +45,6 @@
   <p>&copy; 2026 Giáo Xứ &mdash; <a href="impressum.html">Impressum</a></p>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+name: Convert Excel → JSON
+
+on:
+  push:
+    paths:
+      - "data.xlsx"
+      - "scripts/convert.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openpyxl
+
+      - name: Convert Excel to JSON
+        run: python scripts/convert.py
+
+      - name: Commit data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data.json; then
+            echo "No changes to commit"
+          else
+            git add data.json
+            git commit -m "auto: update data.json from data.xlsx"
+            git push
+          fi
